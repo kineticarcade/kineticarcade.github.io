@@ -3,99 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinetic Arcade · Indie arcade games for mobile and browser</title>
-<meta name="description" content="Kinetic Arcade is an indie studio making quick, chaotic arcade games for mobile and the browser. Now playing: PANIC ROLL.">
+<title>Kinetic Arcade — indie browser &amp; mobile games</title>
+<meta name="description" content="Kinetic Arcade is a one-person indie studio building tight, physics-driven browser and mobile games: Karat Drop, Ricochet Siege, JUNKBOUND and PANIC ROLL.">
 <meta property="og:title" content="Kinetic Arcade">
-<meta property="og:description" content="Indie arcade games for mobile and browser. Now playing: PANIC ROLL.">
-<meta property="og:image" content="img/panic-roll-key-art.jpg">
-<meta name="theme-color" content="#0d1020">
+<meta property="og:description" content="One-person indie studio building tight, physics-driven browser & mobile games.">
+<meta property="og:image" content="assets/games/karat-drop.jpg">
+<meta name="theme-color" content="#1B273D">
 <link rel="icon" href="favicon.png" type="image/png">
-<link rel="preload" href="fonts/LilitaOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
 <style>
-  @font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
   :root {
-    --bg: #0d1020; --panel: #161a2e; --line: #262b46; --ink: #eef0f8; --muted: #a3a9c4;
-    --gold: #ffd166; --green: #2ecc71; --green-ink: #0b2a17;
+    --paper: #F4F1EA; --card: #FFFDF8; --ink: #1B273D; --ink-2: #4A5568;
+    --coral: #F05A3E; --gold: #F6C344; --white: #F5F3EE;
+    --shadow: 4px 4px 0 var(--ink);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body {
-    background: radial-gradient(1200px 600px at 50% -200px, #1d2350 0%, var(--bg) 60%) no-repeat, var(--bg);
-    color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    min-height: 100vh; display: flex; flex-direction: column;
+  body { background: var(--paper); color: var(--ink); font: 16px/1.55 "DM Sans", system-ui, sans-serif; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3, .brand { font-family: "Outfit", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+
+  /* top bar */
+  .top { border-bottom: 2px solid var(--ink); background: var(--paper); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 20px; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; border: 2px solid var(--ink); }
+  nav { display: flex; gap: 22px; font-weight: 700; font-size: 15px; }
+  nav a { text-decoration: none; border-bottom: 2px solid transparent; padding: 2px 0; }
+  nav a:hover { border-bottom-color: var(--coral); }
+
+  /* intro */
+  .intro { padding-top: 34px; padding-bottom: 22px; }
+  .intro p { margin: 0; max-width: 640px; font-size: 19px; color: var(--ink-2); }
+  .intro strong { color: var(--ink); }
+
+  /* shared card bits */
+  .card { background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+  .cover { aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: cover; background: var(--ink); }
+  .platforms { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
+         font: 700 15px/1 "DM Sans", system-ui, sans-serif; text-decoration: none; border: 2px solid var(--ink);
+         border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); transition: transform .06s, box-shadow .06s; }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn-main { background: var(--coral); color: var(--white); }
+  .btn-alt { background: var(--card); color: var(--ink); }
+
+  /* featured */
+  .label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+  .label span { background: var(--gold); padding: 2px 6px; border: 2px solid var(--ink); }
+  .featured { display: grid; grid-template-columns: 1.5fr 1fr; }
+  .featured .cover { border-right: 2px solid var(--ink); height: 100%; min-height: 100%; }
+  .featured .body { padding: 28px 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .featured h2 { font-size: 40px; line-height: 1; margin: 0; }
+  .featured .desc { margin: 0; font-size: 17px; color: var(--ink-2); }
+
+  /* catalog */
+  main section.wrap { padding-bottom: 44px; }
+  .section-head { padding-top: 8px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 16px; }
+  .section-head h2 { font-size: 28px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .grid .card { display: flex; flex-direction: column; }
+  .grid .cover { border-bottom: 2px solid var(--ink); }
+  .grid .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .grid h3 { font-size: 22px; line-height: 1.1; margin: 0; }
+  .grid .desc { margin: 0; color: var(--ink-2); flex: 1; }
+
+  /* footer */
+  footer { border-top: 2px solid var(--ink); background: var(--ink); color: var(--white); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 22px; padding-bottom: 22px; font-size: 15px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 22px; }
+  footer a { color: var(--white); text-underline-offset: 3px; }
+  footer a:hover { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .featured { grid-template-columns: 1fr; }
+    .featured .cover { border-right: 0; border-bottom: 2px solid var(--ink); height: auto; }
   }
-  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  .display { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; letter-spacing: .5px; }
-  header { padding: 56px 0 28px; text-align: center; }
-  header h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1; margin: 0 0 14px; }
-  header h1 span { color: var(--gold); }
-  header p { margin: 0 auto; max-width: 560px; color: var(--muted); font-size: 18px; }
-  main { flex: 1; padding: 20px 0 56px; }
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
-    display: grid; grid-template-columns: 1.35fr 1fr; box-shadow: 0 24px 60px rgba(0,0,0,.45);
-  }
-  .card img { display: block; width: 100%; height: 100%; object-fit: cover; min-height: 260px; }
-  .card .body { padding: 32px 30px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  .tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-         color: var(--gold); border: 1px solid rgba(255,209,102,.4); border-radius: 999px; padding: 3px 10px; }
-  .card h2 { font-size: 44px; line-height: 1; margin: 0; }
-  .card .lead { font-size: 20px; color: var(--gold); margin: 0; }
-  .card .desc { color: var(--muted); margin: 0; }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
-         border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 16px; transition: transform .08s, filter .15s; }
-  .btn:hover { filter: brightness(1.08); } .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--green); color: var(--green-ink); }
-  .btn-secondary { color: var(--ink); border: 1.5px solid #3a4170; background: transparent; }
-  .btn svg { width: 18px; height: 18px; flex: none; }
-  footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-  footer a { color: var(--ink); }
-  a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-  @media (max-width: 760px) {
-    header { padding: 40px 0 18px; }
-    .card { grid-template-columns: 1fr; }
-    .card img { min-height: 0; aspect-ratio: 16 / 9; }
-    .card .body { padding: 24px 20px 26px; }
-    .card h2 { font-size: 38px; }
-    .btn { flex: 1 1 100%; }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 16px; }
+    nav { gap: 14px; font-size: 14px; }
+    .brand span { display: none; }
+    .intro { padding-top: 24px; padding-bottom: 18px; }
+    .intro p { font-size: 17px; }
+    .grid { grid-template-columns: 1fr; gap: 22px; }
+    .featured h2 { font-size: 34px; }
+    .featured .body { padding: 20px 18px 22px; }
   }
 </style>
 </head>
 <body>
-  <header><div class="wrap">
-    <h1 class="display">KINETIC <span>ARCADE</span></h1>
-    <p>An indie studio making quick, chaotic arcade games for mobile and the browser. Easy to pick up, hard to put down.</p>
-  </div></header>
-
-  <main><div class="wrap">
-    <article class="card">
-      <img src="img/panic-roll-key-art.jpg" width="1280" height="715"
-           alt="PANIC ROLL key art: a grinning baseball rolls down a city street while a cop, a pug and a boy cling to it in panic.">
-      <div class="body">
-        <span class="tag">Now playing</span>
-        <h2 class="display">PANIC ROLL</h2>
-        <p class="lead display">Eat small. Grow big. Panic the city.</p>
-        <p class="desc">Roll a tiny sticky ball, swallow everything smaller than you, and watch the things that ignored you run for their lives. Four worlds, from a city park to the Solar System.</p>
-        <div class="btns">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.kineticarcade.panicroll" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.5v19l10.2-9.5L4 2.5Zm11.6 10.8L6.8 21.6l11.5-6.6-2.7-1.7Zm4.7-2.6-2.8-1.6-3 2.9 3 2.9 2.8-1.6c1-.6 1-2 0-2.6ZM6.8 2.4l8.8 8.3 2.7-1.7L6.8 2.4Z"/></svg>
-            Get it on Google Play
-          </a>
-          <a class="btn btn-secondary" href="https://roeecicu.itch.io/panic-roll" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-            Play in browser
-          </a>
-        </div>
-      </div>
-    </article>
-  </div></main>
-
-  <footer>
+  <header class="top">
     <div class="wrap">
+      <a class="brand" href="./" aria-label="Kinetic Arcade home">
+        <img src="assets/logo.png" width="48" height="48" alt="Kinetic Arcade logo">
+        <span>Kinetic Arcade</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#contact">Contact</a>
+        <a href="https://roeecicu.itch.io" rel="noopener">itch.io</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="games">
+    <div class="wrap intro">
+      <p><strong>Kinetic Arcade</strong> is a one-person indie studio building tight, physics-driven browser &amp; mobile games.</p>
+    </div>
+
+    <section class="wrap" aria-labelledby="featured-title">
+      <p class="label"><span>Latest</span></p>
+      <article class="card featured">
+        <img class="cover" src="assets/games/karat-drop.jpg" width="1280" height="720"
+             alt="Karat Drop cover: a gold coin falls from a cut bolt into a vault chute.">
+        <div class="body">
+          <h2 id="featured-title">Karat Drop</h2>
+          <p class="desc">Slice bolts and drop gold through vault machinery. 30 physics puzzles, plus a new Daily Heist every day.</p>
+          <p class="platforms">Browser · Desktop &amp; mobile</p>
+          <div class="btns">
+            <a class="btn btn-main" href="https://roeecicu.itch.io/karat-drop" rel="noopener">Play free</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap" aria-labelledby="more-title">
+      <div class="section-head"><h2 id="more-title">More games</h2></div>
+      <div class="grid">
+        <article class="card">
+          <img class="cover" src="assets/games/ricochet-siege.jpg" width="1280" height="720" loading="lazy"
+               alt="Ricochet Siege cover: a lightning ball bounces through crystal pins toward giant insects.">
+          <div class="body">
+            <h3>Ricochet Siege</h3>
+            <p class="desc">Pachinko with teeth: bounce lightning through pins and hold your Core for 12 waves.</p>
+            <p class="platforms">Browser</p>
+            <div class="btns"><a class="btn btn-main" href="https://roeecicu.itch.io/peg-rogue" rel="noopener">Play free</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img class="cover" src="assets/games/junkbound.jpg" width="1280" height="720" loading="lazy"
+               alt="JUNKBOUND cover: an astronaut janitor drags a huge ball of space junk.">
+          <div class="body">
+            <h3>JUNKBOUND</h3>
+            <p class="desc">Zero-G janitor. Everything sticks to you, and you choose how heavy you get.</p>
+            <p class="platforms">Browser</p>
+            <div class="btns"><a class="btn btn-main" href="https://roeecicu.itch.io/junkbound" rel="noopener">Play free</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img class="cover" src="assets/games/panic-roll.jpg" width="1280" height="720" loading="lazy"
+               alt="PANIC ROLL cover: a grinning baseball rolls down a street while a cop, a pug and a boy cling to it.">
+          <div class="body">
+            <h3>PANIC ROLL</h3>
+            <p class="desc">Eat small, grow big, and watch everything that ignored you run for it.</p>
+            <p class="platforms">Android · Browser</p>
+            <div class="btns">
+              <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.kineticarcade.panicroll" rel="noopener">Google Play</a>
+              <a class="btn btn-alt" href="https://roeecicu.itch.io/panic-roll" rel="noopener">Play in browser</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="links">
+        <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>
+        <a href="https://sites.google.com/view/panicroll-privacy/home" rel="noopener">Privacy Policy</a>
+      </div>
       <span>&copy; 2026 Kinetic Arcade</span>
-      <a href="https://sites.google.com/view/panicroll-privacy/home" rel="noopener">Privacy Policy</a>
     </div>
   </footer>
 </body>
