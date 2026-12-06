@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kinetic Arcade — indie browser &amp; mobile games</title>
-<meta name="description" content="Kinetic Arcade is a one-person indie studio building tight, physics-driven browser and mobile games: Karat Drop, Ricochet Siege, JUNKBOUND and PANIC ROLL.">
+<meta name="description" content="Kinetic Arcade is a one-person indie studio building tight, physics-driven browser and mobile games: Panic Roll, Karat Drop, Ricochet Siege and Junkbound.">
 <meta property="og:title" content="Kinetic Arcade">
 <meta property="og:description" content="One-person indie studio building tight, physics-driven browser & mobile games.">
-<meta property="og:image" content="assets/games/karat-drop.jpg">
+<meta property="og:image" content="assets/games/panic-roll.jpg">
 <meta name="theme-color" content="#1B273D">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,7 +52,7 @@
          border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); transition: transform .06s, box-shadow .06s; }
   .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
   .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-  .btn-main { background: var(--coral); color: var(--white); }
+  .btn-main { background: var(--gold); color: var(--ink); }
   .btn-alt { background: var(--card); color: var(--ink); }
 
   /* featured */
@@ -62,6 +62,7 @@
   .featured .cover { border-right: 2px solid var(--ink); height: 100%; min-height: 100%; }
   .featured .body { padding: 28px 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
   .featured h2 { font-size: 40px; line-height: 1; margin: 0; }
+  .featured .lead { margin: 0; font: 700 20px/1.3 "Outfit", system-ui, sans-serif; color: var(--coral); }
   .featured .desc { margin: 0; font-size: 17px; color: var(--ink-2); }
 
   /* catalog */
@@ -109,8 +110,9 @@
       </a>
       <nav aria-label="Main">
         <a href="#games">Games</a>
-        <a href="#contact">Contact</a>
+        <a href="mailto:kineticarcade@gmail.com">Contact</a>
         <a href="https://roeecicu.itch.io" rel="noopener">itch.io</a>
+        <a href="https://www.youtube.com/@KineticArcade" rel="noopener">YouTube</a>
       </nav>
     </div>
   </header>
@@ -121,16 +123,18 @@
     </div>
 
     <section class="wrap" aria-labelledby="featured-title">
-      <p class="label"><span>Latest</span></p>
+      <p class="label"><span>Out now on Android</span></p>
       <article class="card featured">
-        <img class="cover" src="assets/games/karat-drop.jpg" width="1280" height="720"
-             alt="Karat Drop cover: a gold coin falls from a cut bolt into a vault chute.">
+        <img class="cover" src="assets/games/panic-roll.jpg" width="1280" height="720"
+             alt="Panic Roll key art: a grinning baseball rolls down a city street while a cop, a pug and a boy cling to it in panic.">
         <div class="body">
-          <h2 id="featured-title">Karat Drop</h2>
-          <p class="desc">Slice bolts and drop gold through vault machinery. 30 physics puzzles, plus a new Daily Heist every day.</p>
-          <p class="platforms">Browser · Desktop &amp; mobile</p>
+          <h2 id="featured-title">Panic Roll</h2>
+          <p class="lead">Eat small. Grow big. Panic the city.</p>
+          <p class="desc">Roll a tiny sticky ball and swallow everything smaller than you. The things that ignored you a minute ago run for their lives. Four worlds, from a city park to the Solar System.</p>
+          <p class="platforms">Android · Browser</p>
           <div class="btns">
-            <a class="btn btn-main" href="https://roeecicu.itch.io/karat-drop" rel="noopener">Play free</a>
+            <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.kineticarcade.panicroll" rel="noopener">Get it on Google Play</a>
+            <a class="btn btn-alt" href="https://roeecicu.itch.io/panic-roll" rel="noopener">Play in browser</a>
           </div>
         </div>
       </article>
@@ -139,6 +143,16 @@
     <section class="wrap" aria-labelledby="more-title">
       <div class="section-head"><h2 id="more-title">More games</h2></div>
       <div class="grid">
+        <article class="card">
+          <img class="cover" src="assets/games/karat-drop.jpg" width="1280" height="720" loading="lazy"
+               alt="Karat Drop cover: a gold coin falls from a cut bolt into a vault chute.">
+          <div class="body">
+            <h3>Karat Drop</h3>
+            <p class="desc">Slice bolts and drop gold through vault machinery. 30 physics puzzles plus a Daily Heist.</p>
+            <p class="platforms">Browser · Desktop &amp; mobile</p>
+            <div class="btns"><a class="btn btn-main" href="https://roeecicu.itch.io/karat-drop" rel="noopener">Play free</a></div>
+          </div>
+        </article>
         <article class="card">
           <img class="cover" src="assets/games/ricochet-siege.jpg" width="1280" height="720" loading="lazy"
                alt="Ricochet Siege cover: a lightning ball bounces through crystal pins toward giant insects.">
@@ -151,27 +165,15 @@
         </article>
         <article class="card">
           <img class="cover" src="assets/games/junkbound.jpg" width="1280" height="720" loading="lazy"
-               alt="JUNKBOUND cover: an astronaut janitor drags a huge ball of space junk.">
+               alt="Junkbound cover: an astronaut janitor drags a huge ball of space junk.">
           <div class="body">
-            <h3>JUNKBOUND</h3>
+            <h3>Junkbound</h3>
             <p class="desc">Zero-G janitor. Everything sticks to you, and you choose how heavy you get.</p>
             <p class="platforms">Browser</p>
             <div class="btns"><a class="btn btn-main" href="https://roeecicu.itch.io/junkbound" rel="noopener">Play free</a></div>
           </div>
         </article>
-        <article class="card">
-          <img class="cover" src="assets/games/panic-roll.jpg" width="1280" height="720" loading="lazy"
-               alt="PANIC ROLL cover: a grinning baseball rolls down a street while a cop, a pug and a boy cling to it.">
-          <div class="body">
-            <h3>PANIC ROLL</h3>
-            <p class="desc">Eat small, grow big, and watch everything that ignored you run for it.</p>
-            <p class="platforms">Android · Browser</p>
-            <div class="btns">
-              <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=com.kineticarcade.panicroll" rel="noopener">Google Play</a>
-              <a class="btn btn-alt" href="https://roeecicu.itch.io/panic-roll" rel="noopener">Play in browser</a>
-            </div>
-          </div>
-        </article>
+        
       </div>
     </section>
   </main>
@@ -179,7 +181,7 @@
   <footer id="contact">
     <div class="wrap">
       <div class="links">
-        <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>
+        <a href="mailto:kineticarcade@gmail.com">kineticarcade@gmail.com</a>
         <a href="https://sites.google.com/view/panicroll-privacy/home" rel="noopener">Privacy Policy</a>
       </div>
       <span>&copy; 2026 Kinetic Arcade</span>
